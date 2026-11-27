@@ -3,6 +3,8 @@
 #include <iostream>
 #include <string>
 #include <stdexcept>
+#include <algorithm>
+#include <cctype>
 
 namespace app {
 namespace {
@@ -10,18 +12,37 @@ namespace {
 }  // namespace
 
 std::string normalize_sku(const std::string& sku) {
-    (void)sku;
-    throw std::runtime_error("TODO: implement normalize_sku");
+    size_t first = sku.find_first_not_of(" \t\n\r\f\v");
+    if (first == std::string::npos) {
+        return ""; 
+    }
+    
+    size_t last = sku.find_last_not_of(" \t\n\r\f\v");
+    
+    std::string result = sku.substr(first, last - first + 1);
+    
+    std::transform(result.begin(), result.end(), result.begin(),
+                   [](unsigned char c) { return std::toupper(c); });
+                   
+    return result;
 }
 
 bool valid_station_id(const std::string& station_id) {
-    (void)station_id;
-    throw std::runtime_error("TODO: implement valid_station_id");
+    if (station_id.empty()) return false;
+    if (std::isspace(static_cast<unsigned char>(station_id.front())) ||
+        std::isspace(static_cast<unsigned char>(station_id.back()))) {
+        return false;
+    }
+    return true;
 }
 
 bool valid_order_id(const std::string& order_id) {
-    (void)order_id;
-    throw std::runtime_error("TODO: implement valid_order_id");
+    if (order_id.empty()) return false;
+    if (std::isspace(static_cast<unsigned char>(order_id.front())) ||
+        std::isspace(static_cast<unsigned char>(order_id.back()))) {
+        return false;
+    }
+    return true;
 }
 
 int run() {

@@ -1,6 +1,6 @@
 #include "warehouse/domain.hpp"
+
 #include <stdexcept>
-#include <cctype>
 
 namespace warehouse {
 
