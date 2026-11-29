@@ -21,11 +21,11 @@ public:
 private:
     void publish_next_event() {
         static const std::string events[] = {
-            "ORDER 01 SKU-A 1",
-            "ORDER 02 SKU-A 1",
-            "ORDER 03 SKU-A 2",
-            "COMPLETE 01",
-            "ORDER 04 SKU-A 3",
+            "ORDER O1 SKU-A 1",
+            "ORDER O2 SKU-A 1",
+            "ORDER O3 SKU-A 2",
+            "COMPLETE O1",
+            "ORDER O4 SKU-A 3",
             "WAIT 1",
         };
         if (next_event_ == 6) {
