@@ -46,10 +46,11 @@ git rev-parse HEAD
 git show --stat HEAD -- .agent-sessions/
 ```
 
-## AI 使用与开发过程（你来写）
+## AI 使用与开发过程
 
 是否使用 AI：是
 工具：Copilot (VS Code)
 帮助范围：AI 辅助了 Q1 核心实现、Q2 ROS 2 配置、Q4 调试分析和 Q5 文档整理。
 验证方式：运行 cmake --build build --parallel 4 、 ctest --test-dir build --output-on-failure 、 python tools/validate_structure.py 和 ./build/debug_task ；Q2 在 Ubuntu 24.04 + ROS 2 Jazzy 虚拟机中验证。
+未采纳的建议：Copilot在 CMakeLists.txt 中补代码，但是这是白名单不能修改，所以未采纳该建议
 归档位置：.agent-sessions/bundles/
