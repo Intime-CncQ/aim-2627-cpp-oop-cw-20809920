@@ -47,6 +47,7 @@ private:
         while (input >> field) {
             fields.push_back(field);
         }
+        
         if (fields.size() == 2 && fields[0] == "COMPLETE") {
             std::string failure;
             const auto station = accepted_stations_.find(fields[1]);
@@ -60,15 +61,18 @@ private:
                     fields[1] + (accepted ? "" : " " + failure));
             return;
         }
+        
         if (fields.size() == 2 && fields[0] == "WAIT") {
             publish("WAITED", fields[1]);
             rclcpp::shutdown();
             return;
         }
+        
         if (fields.size() != 4) {
             publish("BAD", text);
             return;
         }
+        
         if (fields[0] == "ORDER") {
             int quantity = 0;
             try {
@@ -77,23 +81,15 @@ private:
                 publish("BAD", text);
                 return;
             }
-            const warehouse::Order order{fields[1], fields[2],
-                                         quantity};
+            const warehouse::Order order{fields[1], fields[2], quantity};
             const auto decision = scheduler_.submit(order);
             if (decision.accepted) {
-                accepted_stations_.emplace(decision.order_id,
-                                           decision.station_id);
+                accepted_stations_.emplace(decision.order_id, decision.station_id);
             }
             publish(decision.accepted ? "ACCEPT" : "REJECT",
                     decision.accepted
                         ? decision.order_id + " " + decision.station_id
                         : decision.order_id);
-        } else if (fields.size() == 4 && fields[0] == "COMPLETE") {
-            std::string failure;
-            const bool accepted = scheduler_.complete(
-                fields[1], fields[2], failure);
-            publish(accepted ? "COMPLETE" : "BAD_COMPLETE",
-                    fields[2] + (accepted ? "" : " " + failure));
         } else {
             publish("BAD", text);
         }

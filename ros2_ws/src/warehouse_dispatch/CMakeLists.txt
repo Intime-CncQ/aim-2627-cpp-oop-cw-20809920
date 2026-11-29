@@ -20,12 +20,10 @@ add_library(warehouse_core
 target_include_directories(warehouse_core PUBLIC ${CORE_SOURCE_DIR}/include)
 
 add_executable(simulator src/simulator_node.cpp)
-target_link_libraries(simulator warehouse_core)
-ament_target_dependencies(simulator rclcpp std_msgs)
+target_link_libraries(simulator warehouse_core rclcpp::rclcpp ${std_msgs_TARGETS})
 
 add_executable(dispatcher src/dispatcher_node.cpp)
-target_link_libraries(dispatcher warehouse_core)
-ament_target_dependencies(dispatcher rclcpp std_msgs)
+target_link_libraries(dispatcher warehouse_core rclcpp::rclcpp ${std_msgs_TARGETS})
 
 install(TARGETS simulator dispatcher DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY launch DESTINATION share/${PROJECT_NAME})
