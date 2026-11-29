@@ -75,10 +75,10 @@ private:
 
 int main() {
     debug::LegacyDispatcher dispatcher({{"S1", 3}, {"S2", 5}});
-    const auto first = dispatcher.submit("O1", 2);
-    const auto rejected = dispatcher.submit("O2", 6);
+    const auto first = dispatcher.submit("01", 2);
+    const auto rejected = dispatcher.submit("02", 6);
     dispatcher.complete(first.station_id);
-    const auto after_failure = dispatcher.submit("O3", 1);
+    const auto after_failure = dispatcher.submit("03", 1);
 
     std::cout << first.station_id << " "
               << (rejected.accepted ? "yes" : "no") << " "

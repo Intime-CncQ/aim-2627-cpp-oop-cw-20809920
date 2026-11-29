@@ -1,17 +1,13 @@
 #include "warehouse/domain.hpp"
-
+#include <algorithm>
 #include <stdexcept>
 
 namespace warehouse {
 
-static bool has_leading_or_trailing_space(const std::string& s) {
-    if (s.empty()) return false;
-    return std::isspace(static_cast<unsigned char>(s.front())) || 
-           std::isspace(static_cast<unsigned char>(s.back()));
-}
-
 void Inventory::add_station(const std::string& station_id, int stock) {
-    if (station_id.empty() || has_leading_or_trailing_space(station_id)) {
+    if (station_id.empty() ||
+        std::any_of(station_id.begin(), station_id.end(),
+                    [](unsigned char c) { return std::isspace(c); })) {
         throw std::invalid_argument("Invalid station id");
     }
     if (stock < 0) {

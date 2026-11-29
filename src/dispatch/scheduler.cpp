@@ -1,5 +1,6 @@
 #include "dispatch/scheduler.hpp"
 
+#include <algorithm>
 #include <stdexcept>
 #include <cctype>
 
@@ -7,11 +8,10 @@ namespace dispatch {
 namespace {
 bool is_valid_id(const std::string& id) {
     if (id.empty()) return false;
-    if (std::isspace(static_cast<unsigned char>(id.front())) ||
-        std::isspace(static_cast<unsigned char>(id.back()))) {
-        return false;
-    }
-    return true;
+    return std::none_of(id.begin(), id.end(),
+                        [](unsigned char c) {
+                            return std::isspace(c);
+                        });
 }
 } // namespace
 

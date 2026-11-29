@@ -29,20 +29,18 @@ std::string normalize_sku(const std::string& sku) {
 
 bool valid_station_id(const std::string& station_id) {
     if (station_id.empty()) return false;
-    if (std::isspace(static_cast<unsigned char>(station_id.front())) ||
-        std::isspace(static_cast<unsigned char>(station_id.back()))) {
-        return false;
-    }
-    return true;
+    return std::none_of(station_id.begin(), station_id.end(),
+                        [](unsigned char c) {
+                            return std::isspace(c);
+                        });
 }
 
 bool valid_order_id(const std::string& order_id) {
     if (order_id.empty()) return false;
-    if (std::isspace(static_cast<unsigned char>(order_id.front())) ||
-        std::isspace(static_cast<unsigned char>(order_id.back()))) {
-        return false;
-    }
-    return true;
+    return std::none_of(order_id.begin(), order_id.end(),
+                        [](unsigned char c) {
+                            return std::isspace(c);
+                        });
 }
 
 int run() {

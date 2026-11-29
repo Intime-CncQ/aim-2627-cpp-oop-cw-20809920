@@ -48,4 +48,8 @@ git show --stat HEAD -- .agent-sessions/
 
 ## AI 使用与开发过程（你来写）
 
-声明是否使用 AI；如使用，说明工具、帮助范围、哪些建议未采用、如何验证结果，并说明 `.agent-sessions/bundles/` 中的归档位置。未使用则明确声明并提供可核对的开发记录；记录不完整时如实说明原因。
+是否使用 AI：是
+工具：Copilot (VS Code)
+帮助范围：AI 辅助了 Q1 核心实现、Q2 ROS 2 配置、Q4 调试分析和 Q5 文档整理。
+验证方式：运行 cmake --build build --parallel 4 、 ctest --test-dir build --output-on-failure 、 python tools/validate_structure.py 和 ./build/debug_task ；Q2 在 Ubuntu 24.04 + ROS 2 Jazzy 虚拟机中验证。
+归档位置：.agent-sessions/bundles/
